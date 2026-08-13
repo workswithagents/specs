@@ -1,0 +1,11 @@
+agent_id: liona-orph
+name: wwa-llms-generator
+description: Generate an llms.txt catalogue from the WWA specification index.
+tags:
+  - llms-txt
+  - documentation
+  - python
+spec_version: 1.1.0
+tested_on:
+  - macOS
+  - Python 3.11+
