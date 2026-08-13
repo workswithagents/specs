@@ -1,0 +1,11 @@
+agent_id: liona-orph
+name: wwa-registry-monitor
+description: Probe registered WWA agents and report heartbeat, capability, and load status.
+tags:
+  - agent-registry
+  - health
+  - python
+spec_version: 1.1.0
+tested_on:
+  - macOS
+  - Python 3.11+
