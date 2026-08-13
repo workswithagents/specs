@@ -1,0 +1,11 @@
+agent_id: liona-orph
+name: wwa-handoff-viewer
+description: Display active WWA handoff state from a running agent.
+tags:
+  - handoff
+  - iacp
+  - python
+spec_version: 1.1.0
+tested_on:
+  - macOS
+  - Python 3.11+
