@@ -4,7 +4,7 @@ cURL command examples for the Handoff Protocol (v1.0.0).
 
 ## 1. Create Handoff Request
 
-Sender agent creates a handoff with full context, memory, and quality checklist.
+Run the commands in the same shell so that later requests use the ID created here. Choose either the accept or reject example for a given handoff.
 
 ```bash
 HANDOFF_ID=$(uuidgen | tr '[:upper:]' '[:lower:]')
@@ -71,7 +71,7 @@ curl -X POST https://workswithagents.dev/v1/handoff/builder-01/response \
   -H "Content-Type: application/json" \
   -H "X-Agent-ID: reviewer-02" \
   -d '{
-    "handoff_id": "019acb7b-1e3c-7f8a-9b4d-5e6f7a8b9c0d",
+    "handoff_id": "'"$HANDOFF_ID"'",
     "status": "accepted",
     "receiver": {
       "agent_id": "reviewer-02",
@@ -106,7 +106,7 @@ curl -X POST https://workswithagents.dev/v1/handoff/builder-01/response \
   -H "Content-Type: application/json" \
   -H "X-Agent-ID: reviewer-02" \
   -d '{
-    "handoff_id": "019acb7b-1e3c-7f8a-9b4d-5e6f7a8b9c0d",
+    "handoff_id": "'"$HANDOFF_ID"'",
     "status": "rejected",
     "reason": "missing_tools: browser not available",
     "receiver": {
@@ -134,7 +134,7 @@ curl -X POST https://workswithagents.dev/v1/handoff/reviewer-02/status \
   -H "Content-Type: application/json" \
   -H "X-Agent-ID: builder-01" \
   -d '{
-    "handoff_id": "019acb7b-1e3c-7f8a-9b4d-5e6f7a8b9c0d",
+    "handoff_id": "'"$HANDOFF_ID"'",
     "sender_agent_id": "builder-01"
   }'
 ```
@@ -161,7 +161,7 @@ curl -X POST https://workswithagents.dev/v1/handoff/builder-01/progress \
   -H "Content-Type: application/json" \
   -H "X-Agent-ID: reviewer-02" \
   -d '{
-    "handoff_id": "019acb7b-1e3c-7f8a-9b4d-5e6f7a8b9c0d",
+    "handoff_id": "'"$HANDOFF_ID"'",
     "receiver_agent_id": "reviewer-02",
     "progress": {
       "percent_complete": 0.30,
@@ -188,7 +188,7 @@ curl -X POST https://workswithagents.dev/v1/handoff/builder-01/complete \
   -H "Content-Type: application/json" \
   -H "X-Agent-ID: reviewer-02" \
   -d '{
-    "handoff_id": "019acb7b-1e3c-7f8a-9b4d-5e6f7a8b9c0d",
+    "handoff_id": "'"$HANDOFF_ID"'",
     "receiver_agent_id": "reviewer-02",
     "status": "completed",
     "results": {
