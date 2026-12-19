@@ -13,7 +13,12 @@ class Client:
         try:
             with urllib.request.urlopen(r) as resp: return json.loads(resp.read())
         except urllib.error.HTTPError as e:
-            raise RuntimeError(f"Error {e.code}: {json.loads(e.read()).get('detail')}")
+            try:
+                error = json.loads(e.read())
+            except ValueError:
+                error = None
+            detail = error.get("detail") if isinstance(error, dict) else None
+            raise RuntimeError(f"Error {e.code}: {detail or e.reason}") from e
     def _get(self, path):
         with urllib.request.urlopen(f"{self.api}{path}") as r: return json.loads(r.read())
 
