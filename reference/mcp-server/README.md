@@ -10,6 +10,11 @@ MCP server wrapper that exposes the WWA Reference Agent as tools for any MCP-com
 | `wwa_query_capabilities(agent_url)` | Query the agent's capability manifest (YAML) |
 | `wwa_send_handoff(agent_url, task, context)` | Send a task handoff request via IACP |
 
+The optional `context` argument is a JSON string encoding an object, for example
+`{"tools_required":["editor"],"constraints":{"offline":true}}`.
+Omit it for an empty object. Arrays, scalar values and JSON null are rejected
+before the request is sent.
+
 ## Quick Start
 
 ```bash

@@ -60,6 +60,8 @@ async def wwa_send_handoff(agent_url: str, task: str, context: str = "{}") -> st
                constraints, quality checklist, etc.). Defaults to empty object.
     """
     context_data = json.loads(context)
+    if not isinstance(context_data, dict):
+        raise ValueError("context must be a JSON object")
 
     handoff_id = str(uuid.uuid4())
     envelope = {
