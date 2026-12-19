@@ -9,9 +9,9 @@ class Client {
     if(!r.ok) throw new Error(`Error ${r.status}`);
     return r.json() as Promise<T>;
   }
-  async validate_certification(...args: any[]) { return this.post("/v1/local-first/validate-certification", ...args); }
-  async check_offline(...args: any[]) { return this.post("/v1/local-first/check-offline", ...args); }
-  async audit_external_calls(...args: any[]) { return this.post("/v1/local-first/audit-external-calls", ...args); }
+  async validate_certification(body: Record<string, unknown>) { return this.post("/v1/local-first/validate-certification", body); }
+  async check_offline(body: Record<string, unknown>) { return this.post("/v1/local-first/check-offline", body); }
+  async audit_external_calls(body: Record<string, unknown>) { return this.post("/v1/local-first/audit-external-calls", body); }
 }
 
 (async () => {

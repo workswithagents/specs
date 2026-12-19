@@ -9,9 +9,9 @@ class Client {
     if(!r.ok) throw new Error(`Error ${r.status}`);
     return r.json() as Promise<T>;
   }
-  async verify_attestation(...args: any[]) { return this.post("/v1/auditor/verify-attestation", ...args); }
-  async audit_chain(...args: any[]) { return this.post("/v1/auditor/audit-chain", ...args); }
-  async validate_compliance(...args: any[]) { return this.post("/v1/auditor/validate-compliance", ...args); }
+  async verify_attestation(body: Record<string, unknown>) { return this.post("/v1/auditor/verify-attestation", body); }
+  async audit_chain(body: Record<string, unknown>) { return this.post("/v1/auditor/audit-chain", body); }
+  async validate_compliance(body: Record<string, unknown>) { return this.post("/v1/auditor/validate-compliance", body); }
 }
 
 (async () => {

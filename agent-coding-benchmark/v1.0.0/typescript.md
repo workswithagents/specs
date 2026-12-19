@@ -9,9 +9,9 @@ class Client {
     if(!r.ok) throw new Error(`Error ${r.status}`);
     return r.json() as Promise<T>;
   }
-  async run_benchmark(...args: any[]) { return this.post("/v1/benchmark/run-benchmark", ...args); }
-  async get_results(...args: any[]) { return this.post("/v1/benchmark/get-results", ...args); }
-  async compare_models(...args: any[]) { return this.post("/v1/benchmark/compare-models", ...args); }
+  async run_benchmark(body: Record<string, unknown>) { return this.post("/v1/benchmark/run-benchmark", body); }
+  async get_results(body: Record<string, unknown>) { return this.post("/v1/benchmark/get-results", body); }
+  async compare_models(body: Record<string, unknown>) { return this.post("/v1/benchmark/compare-models", body); }
 }
 
 (async () => {

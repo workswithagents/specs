@@ -9,10 +9,10 @@ class Client {
     if(!r.ok) throw new Error(`Error ${r.status}`);
     return r.json() as Promise<T>;
   }
-  async deploy_fleet(...args: any[]) { return this.post("/v1/deployment/deploy-fleet", ...args); }
-  async validate_manifest(...args: any[]) { return this.post("/v1/deployment/validate-manifest", ...args); }
-  async scale_agents(...args: any[]) { return this.post("/v1/deployment/scale-agents", ...args); }
-  async get_status(...args: any[]) { return this.post("/v1/deployment/get-status", ...args); }
+  async deploy_fleet(body: Record<string, unknown>) { return this.post("/v1/deployment/deploy-fleet", body); }
+  async validate_manifest(body: Record<string, unknown>) { return this.post("/v1/deployment/validate-manifest", body); }
+  async scale_agents(body: Record<string, unknown>) { return this.post("/v1/deployment/scale-agents", body); }
+  async get_status(body: Record<string, unknown>) { return this.post("/v1/deployment/get-status", body); }
 }
 
 (async () => {

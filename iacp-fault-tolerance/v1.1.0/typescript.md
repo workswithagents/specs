@@ -9,10 +9,10 @@ class Client {
     if(!r.ok) throw new Error(`Error ${r.status}`);
     return r.json() as Promise<T>;
   }
-  async detect_timeout(...args: any[]) { return this.post("/v1/iacp/fault-tolerance/detect-timeout", ...args); }
-  async handle_dead_letter(...args: any[]) { return this.post("/v1/iacp/fault-tolerance/handle-dead-letter", ...args); }
-  async rollback(...args: any[]) { return this.post("/v1/iacp/fault-tolerance/rollback", ...args); }
-  async retry_with_backoff(...args: any[]) { return this.post("/v1/iacp/fault-tolerance/retry-with-backoff", ...args); }
+  async detect_timeout(body: Record<string, unknown>) { return this.post("/v1/iacp/fault-tolerance/detect-timeout", body); }
+  async handle_dead_letter(body: Record<string, unknown>) { return this.post("/v1/iacp/fault-tolerance/handle-dead-letter", body); }
+  async rollback(body: Record<string, unknown>) { return this.post("/v1/iacp/fault-tolerance/rollback", body); }
+  async retry_with_backoff(body: Record<string, unknown>) { return this.post("/v1/iacp/fault-tolerance/retry-with-backoff", body); }
 }
 
 (async () => {

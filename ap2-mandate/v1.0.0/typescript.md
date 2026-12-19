@@ -9,10 +9,10 @@ class Client {
     if(!r.ok) throw new Error(`Error ${r.status}`);
     return r.json() as Promise<T>;
   }
-  async create_mandate(...args: any[]) { return this.post("/v1/ap2/create-mandate", ...args); }
-  async verify_spend(...args: any[]) { return this.post("/v1/ap2/verify-spend", ...args); }
-  async revoke_mandate(...args: any[]) { return this.post("/v1/ap2/revoke-mandate", ...args); }
-  async get_spend_history(...args: any[]) { return this.post("/v1/ap2/get-spend-history", ...args); }
+  async create_mandate(body: Record<string, unknown>) { return this.post("/v1/ap2/create-mandate", body); }
+  async verify_spend(body: Record<string, unknown>) { return this.post("/v1/ap2/verify-spend", body); }
+  async revoke_mandate(body: Record<string, unknown>) { return this.post("/v1/ap2/revoke-mandate", body); }
+  async get_spend_history(body: Record<string, unknown>) { return this.post("/v1/ap2/get-spend-history", body); }
 }
 
 (async () => {

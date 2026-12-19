@@ -9,10 +9,10 @@ class Client {
     if(!r.ok) throw new Error(`Error ${r.status}`);
     return r.json() as Promise<T>;
   }
-  async create_transaction(...args: any[]) { return this.post("/v1/transaction/create-transaction", ...args); }
-  async commit(...args: any[]) { return this.post("/v1/transaction/commit", ...args); }
-  async rollback(...args: any[]) { return this.post("/v1/transaction/rollback", ...args); }
-  async get_status(...args: any[]) { return this.post("/v1/transaction/get-status", ...args); }
+  async create_transaction(body: Record<string, unknown>) { return this.post("/v1/transaction/create-transaction", body); }
+  async commit(body: Record<string, unknown>) { return this.post("/v1/transaction/commit", body); }
+  async rollback(body: Record<string, unknown>) { return this.post("/v1/transaction/rollback", body); }
+  async get_status(body: Record<string, unknown>) { return this.post("/v1/transaction/get-status", body); }
 }
 
 (async () => {

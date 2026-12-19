@@ -9,10 +9,10 @@ class Client {
     if(!r.ok) throw new Error(`Error ${r.status}`);
     return r.json() as Promise<T>;
   }
-  async define_sla(...args: any[]) { return this.post("/v1/sla/define-sla", ...args); }
-  async check_compliance(...args: any[]) { return this.post("/v1/sla/check-compliance", ...args); }
-  async report_violation(...args: any[]) { return this.post("/v1/sla/report-violation", ...args); }
-  async get_sla_status(...args: any[]) { return this.post("/v1/sla/get-sla-status", ...args); }
+  async define_sla(body: Record<string, unknown>) { return this.post("/v1/sla/define-sla", body); }
+  async check_compliance(body: Record<string, unknown>) { return this.post("/v1/sla/check-compliance", body); }
+  async report_violation(body: Record<string, unknown>) { return this.post("/v1/sla/report-violation", body); }
+  async get_sla_status(body: Record<string, unknown>) { return this.post("/v1/sla/get-sla-status", body); }
 }
 
 (async () => {

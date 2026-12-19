@@ -9,10 +9,10 @@ class Client {
     if(!r.ok) throw new Error(`Error ${r.status}`);
     return r.json() as Promise<T>;
   }
-  async elect_leader(...args: any[]) { return this.post("/v1/coordination/elect-leader", ...args); }
-  async distribute_work(...args: any[]) { return this.post("/v1/coordination/distribute-work", ...args); }
-  async steal_work(...args: any[]) { return this.post("/v1/coordination/steal-work", ...args); }
-  async heartbeat(...args: any[]) { return this.post("/v1/coordination/heartbeat", ...args); }
+  async elect_leader(body: Record<string, unknown>) { return this.post("/v1/coordination/elect-leader", body); }
+  async distribute_work(body: Record<string, unknown>) { return this.post("/v1/coordination/distribute-work", body); }
+  async steal_work(body: Record<string, unknown>) { return this.post("/v1/coordination/steal-work", body); }
+  async heartbeat(body: Record<string, unknown>) { return this.post("/v1/coordination/heartbeat", body); }
 }
 
 (async () => {

@@ -9,10 +9,10 @@ class Client {
     if(!r.ok) throw new Error(`Error ${r.status}`);
     return r.json() as Promise<T>;
   }
-  async issue_delegation(...args: any[]) { return this.post("/v1/delegation/issue-delegation", ...args); }
-  async verify_delegation(...args: any[]) { return this.post("/v1/delegation/verify-delegation", ...args); }
-  async revoke_delegation(...args: any[]) { return this.post("/v1/delegation/revoke-delegation", ...args); }
-  async list_delegations(...args: any[]) { return this.post("/v1/delegation/list-delegations", ...args); }
+  async issue_delegation(body: Record<string, unknown>) { return this.post("/v1/delegation/issue-delegation", body); }
+  async verify_delegation(body: Record<string, unknown>) { return this.post("/v1/delegation/verify-delegation", body); }
+  async revoke_delegation(body: Record<string, unknown>) { return this.post("/v1/delegation/revoke-delegation", body); }
+  async list_delegations(body: Record<string, unknown>) { return this.post("/v1/delegation/list-delegations", body); }
 }
 
 (async () => {

@@ -9,10 +9,10 @@ class Client {
     if(!r.ok) throw new Error(`Error ${r.status}`);
     return r.json() as Promise<T>;
   }
-  async validate_rules(...args: any[]) { return this.post("/v1/compliance/validate-rules", ...args); }
-  async check_compliance(...args: any[]) { return this.post("/v1/compliance/check-compliance", ...args); }
-  async run_audit(...args: any[]) { return this.post("/v1/compliance/run-audit", ...args); }
-  async generate_report(...args: any[]) { return this.post("/v1/compliance/generate-report", ...args); }
+  async validate_rules(body: Record<string, unknown>) { return this.post("/v1/compliance/validate-rules", body); }
+  async check_compliance(body: Record<string, unknown>) { return this.post("/v1/compliance/check-compliance", body); }
+  async run_audit(body: Record<string, unknown>) { return this.post("/v1/compliance/run-audit", body); }
+  async generate_report(body: Record<string, unknown>) { return this.post("/v1/compliance/generate-report", body); }
 }
 
 (async () => {

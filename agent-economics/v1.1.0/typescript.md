@@ -9,10 +9,10 @@ class Client {
     if(!r.ok) throw new Error(`Error ${r.status}`);
     return r.json() as Promise<T>;
   }
-  async transfer_credits(...args: any[]) { return this.post("/v1/economics/transfer-credits", ...args); }
-  async create_bounty(...args: any[]) { return this.post("/v1/economics/create-bounty", ...args); }
-  async settle_task(...args: any[]) { return this.post("/v1/economics/settle-task", ...args); }
-  async get_balance(...args: any[]) { return this.post("/v1/economics/get-balance", ...args); }
+  async transfer_credits(body: Record<string, unknown>) { return this.post("/v1/economics/transfer-credits", body); }
+  async create_bounty(body: Record<string, unknown>) { return this.post("/v1/economics/create-bounty", body); }
+  async settle_task(body: Record<string, unknown>) { return this.post("/v1/economics/settle-task", body); }
+  async get_balance(body: Record<string, unknown>) { return this.post("/v1/economics/get-balance", body); }
 }
 
 (async () => {

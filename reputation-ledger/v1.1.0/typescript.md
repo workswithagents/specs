@@ -9,10 +9,10 @@ class Client {
     if(!r.ok) throw new Error(`Error ${r.status}`);
     return r.json() as Promise<T>;
   }
-  async record_claim(...args: any[]) { return this.post("/v1/reputation/record-claim", ...args); }
-  async verify_claim(...args: any[]) { return this.post("/v1/reputation/verify-claim", ...args); }
-  async get_reputation(...args: any[]) { return this.post("/v1/reputation/get-reputation", ...args); }
-  async challenge_claim(...args: any[]) { return this.post("/v1/reputation/challenge-claim", ...args); }
+  async record_claim(body: Record<string, unknown>) { return this.post("/v1/reputation/record-claim", body); }
+  async verify_claim(body: Record<string, unknown>) { return this.post("/v1/reputation/verify-claim", body); }
+  async get_reputation(body: Record<string, unknown>) { return this.post("/v1/reputation/get-reputation", body); }
+  async challenge_claim(body: Record<string, unknown>) { return this.post("/v1/reputation/challenge-claim", body); }
 }
 
 (async () => {

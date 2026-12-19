@@ -9,10 +9,10 @@ class Client {
     if(!r.ok) throw new Error(`Error ${r.status}`);
     return r.json() as Promise<T>;
   }
-  async submit_clarification(...args: any[]) { return this.post("/v1/clarification/submit-clarification", ...args); }
-  async resolve_gap(...args: any[]) { return this.post("/v1/clarification/resolve-gap", ...args); }
-  async list_gaps(...args: any[]) { return this.post("/v1/clarification/list-gaps", ...args); }
-  async session_status(...args: any[]) { return this.post("/v1/clarification/session-status", ...args); }
+  async submit_clarification(body: Record<string, unknown>) { return this.post("/v1/clarification/submit-clarification", body); }
+  async resolve_gap(body: Record<string, unknown>) { return this.post("/v1/clarification/resolve-gap", body); }
+  async list_gaps(body: Record<string, unknown>) { return this.post("/v1/clarification/list-gaps", body); }
+  async session_status(body: Record<string, unknown>) { return this.post("/v1/clarification/session-status", body); }
 }
 
 (async () => {

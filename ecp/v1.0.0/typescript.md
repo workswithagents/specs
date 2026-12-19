@@ -9,10 +9,10 @@ class Client {
     if(!r.ok) throw new Error(`Error ${r.status}`);
     return r.json() as Promise<T>;
   }
-  async create_room(...args: any[]) { return this.post("/v1/ecp/create-room", ...args); }
-  async send_message(...args: any[]) { return this.post("/v1/ecp/send-message", ...args); }
-  async destroy_room(...args: any[]) { return this.post("/v1/ecp/destroy-room", ...args); }
-  async get_ttl(...args: any[]) { return this.post("/v1/ecp/get-ttl", ...args); }
+  async create_room(body: Record<string, unknown>) { return this.post("/v1/ecp/create-room", body); }
+  async send_message(body: Record<string, unknown>) { return this.post("/v1/ecp/send-message", body); }
+  async destroy_room(body: Record<string, unknown>) { return this.post("/v1/ecp/destroy-room", body); }
+  async get_ttl(body: Record<string, unknown>) { return this.post("/v1/ecp/get-ttl", body); }
 }
 
 (async () => {

@@ -9,10 +9,10 @@ class Client {
     if(!r.ok) throw new Error(`Error ${r.status}`);
     return r.json() as Promise<T>;
   }
-  async enforce_policy(...args: any[]) { return this.post("/v1/gateway/enforce-policy", ...args); }
-  async check_rate_limit(...args: any[]) { return this.post("/v1/gateway/check-rate-limit", ...args); }
-  async audit_request(...args: any[]) { return this.post("/v1/gateway/audit-request", ...args); }
-  async block_request(...args: any[]) { return this.post("/v1/gateway/block-request", ...args); }
+  async enforce_policy(body: Record<string, unknown>) { return this.post("/v1/gateway/enforce-policy", body); }
+  async check_rate_limit(body: Record<string, unknown>) { return this.post("/v1/gateway/check-rate-limit", body); }
+  async audit_request(body: Record<string, unknown>) { return this.post("/v1/gateway/audit-request", body); }
+  async block_request(body: Record<string, unknown>) { return this.post("/v1/gateway/block-request", body); }
 }
 
 (async () => {
